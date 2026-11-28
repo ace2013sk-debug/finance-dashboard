@@ -1098,6 +1098,11 @@ var STRONG = /얼마|몇\s*(건|번|회|원|개|위)|건수|합계|총액|평균
       P('top', Y + '년 ' + kname + ' 많은 ' + dn.c1 + ' TOP 5');
       if (c1[0]) P('c1month', Y + '년 ' + M + '월 ' + strip(c1[0]) + ' ' + kname + '은?');
       if (c1[1]) P('c1trend', strip(c1[1]) + ' ' + Y + '년 월별 추이');
+      if (R.some(function (r) { return r.kind === K && r.y === Y - 1 && r.m === M; })) P('cmpyy', (Y - 1) + '년 ' + M + '월 대비 ' + Y + '년 ' + M + '월 ' + kname + ' 증감은?');
+      if (M > 2) P('cmp2', Y + '년 ' + (M - 2) + '월 대비 ' + M + '월 ' + kname + ' 증감은?');
+      if (c1[0]) P('cmpc1', ymA + ' 대비 ' + M + '월 ' + strip(c1[0]) + ' ' + kname + ' 증감은?');
+      if (c1[1]) P('cmpc2', ymA + ' 대비 ' + M + '월 ' + strip(c1[1]) + ' ' + kname + ' 증감은?');
+      if (c1[0] && ix.years.indexOf(Y - 1) > -1) P('cmpyc1', (Y - 1) + '년 대비 ' + Y + '년 ' + strip(c1[0]) + ' ' + kname + ' 증감은?');
       if (pt[0]) P('party', strip(pt[0]) + ' ' + Y + '년 ' + kname + ' 내역 보여줘');
       if (pay[0]) P('pay', Y + '년 ' + (/카드/.test(dn.pay) ? '카드' : (/결제수단/.test(dn.pay) ? '결제수단' : (/증권사/.test(dn.pay) ? '증권사' : dn.pay))) + '별 ' + kname + ' 비중');
       if (ow.length > 1) P('owner', Y + '년 ' + strip(ow[0]) + ' ' + kname + ' 합계는?');
@@ -1868,6 +1873,7 @@ function add(cls,parts,pi){const d=document.createElement('div');d.className='cb
  M.appendChild(d);M.scrollTop=M.scrollHeight}
 function answer(f){let parts;try{parts=f.fn()}catch(e){parts=[T('답변을 계산하지 못했습니다. 상세 페이지에서 확인해 주십시오.')]}add('b',parts,f.p)}
 function ask(f){add('u',[T(f.q)]);setTimeout(()=>answer(f),120)}
+/*__faqinst*/(function(){try{[[3,'2025년 10월 대비 2026년 10월 한 달 결과 증감은?'],[4,'2026년 9월 대비 10월 투자 수입 증감은?'],[5,'2025년 대비 2026년 생활비 증감은?']].forEach(function(a){var f=FAQ[a[0]],q=a[1];f.q=q;f.k=f.k.concat(['비교','대비','증감']);f.fn=function(){var t=QA5.answer(q),p=[T(t)];try{var sv=LedgerQA.chartSVG(QA5.lastChart);if(sv)p.push(G(sv,''))}catch(e){}return p}})}catch(e){}})();
 FAQ.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f.q;b.addEventListener('click',()=>ask(f));Q.appendChild(b)});
 $c('cbF').addEventListener('submit',e=>{e.preventDefault();const i=$c('cbI'),v=i.value.trim();if(!v)return;i.value='';add('u',[T(v)]);const l=v.toLowerCase();
  let qa=null;try{qa=QA5.answer(v)}catch(_){qa=null}
